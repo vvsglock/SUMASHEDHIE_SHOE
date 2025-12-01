@@ -1,0 +1,6 @@
+python-qt5
+PyQt5
+SQLAlchemy
+pymysql
+Pillow
+bcrypt
