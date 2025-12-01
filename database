@@ -1,0 +1,139 @@
+CREATE DATABASE IF NOT EXISTS shoe_store;
+USE shoe_store;
+
+CREATE TABLE Users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    role ENUM('admin','manager','client') NOT NULL,
+    full_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE Suppliers (
+    supplier_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE Manufacturers (
+    manufacturer_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE Categories (
+    category_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE Pickup_Points (
+    pickup_id INT AUTO_INCREMENT PRIMARY KEY,
+    postal_code VARCHAR(20),
+    city VARCHAR(100),
+    street_address VARCHAR(255)
+);
+
+CREATE TABLE Products (
+    product_id INT AUTO_INCREMENT PRIMARY KEY,
+    sku VARCHAR(50) UNIQUE NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    unit VARCHAR(20),
+    price DECIMAL(10,2) NOT NULL,
+    supplier_id INT,
+    manufacturer_id INT,
+    category_id INT,
+    discount DECIMAL(5,2),
+    stock_quantity INT,
+    description TEXT,
+    photo VARCHAR(255),
+    FOREIGN KEY (supplier_id) REFERENCES Suppliers(supplier_id),
+    FOREIGN KEY (manufacturer_id) REFERENCES Manufacturers(manufacturer_id),
+    FOREIGN KEY (category_id) REFERENCES Categories(category_id)
+);
+
+CREATE TABLE Orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    order_date DATE,
+    delivery_date DATE,
+    pickup_id INT,
+    pickup_code VARCHAR(50),
+    status ENUM('Новый','Завершен') DEFAULT 'Новый',
+    FOREIGN KEY (user_id) REFERENCES Users(user_id),
+    FOREIGN KEY (pickup_id) REFERENCES Pickup_Points(pickup_id)
+);
+
+CREATE TABLE Order_Items (
+    order_item_id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
+
+INSERT INTO Users (role, full_name, email, password) VALUES
+('admin','Никифорова Весения Николаевна','94d5ous@gmail.com','uzWC67'),
+('admin','Сазонов Руслан Германович','uth4iz@mail.com','2L6KZG'),
+('admin','Одинцов Серафим Артёмович','yzls62@outlook.com','JlFRCZ'),
+('manager','Степанов Михаил Артёмович','1diph5e@tutanota.com','8ntwUp'),
+('manager','Ворсин Петр Евгеньевич','tjde7c@yahoo.com','YOyhfR'),
+('manager','Старикова Елена Павловна','wpmrc3do@tutanota.com','RSbvHv'),
+('client','Михайлюк Анна Вячеславовна','5d4zbu@tutanota.com','rwVDh9'),
+('client','Ситдикова Елена Анатольевна','ptec8ym@yahoo.com','LdNyos'),
+('client','Ворсин Петр Евгеньевич','1qz4kw@mail.com','gynQMT'),
+('client','Старикова Елена Павловна','4np6se@mail.com','AtnDjr');
+
+INSERT INTO Suppliers (name) VALUES
+('Kari'),
+('Обувь для вас');
+
+INSERT INTO Manufacturers (name) VALUES
+('Kari'),
+('Marco Tozzi'),
+('Rieker'),
+('Рос'),
+('Alessio Nesca'),
+('CROSBY');
+
+INSERT INTO Categories (name) VALUES
+('Женская обувь'),
+('Мужская обувь');
+
+
+INSERT INTO Pickup_Points (postal_code, city, street_address) VALUES
+('420151','г. Лесной','ул. Вишневая, 32'),
+('125061','г. Лесной','ул. Подгорная, 8'),
+('630370','г. Лесной','ул. Шоссейная, 24'),
+('400562','г. Лесной','ул. Зеленая, 32'),
+('614510','г. Лесной','ул. Маяковского, 47'),
+('410542','г. Лесной','ул. Светлая, 46'),
+('620839','г. Лесной','ул. Цветочная, 8'),
+('443890','г. Лесной','ул. Коммунистическая, 1'),
+('603379','г. Лесной','ул. Спортивная, 46'),
+('603721','г. Лесной','ул. Гоголя, 41'),
+('410172','г. Лесной','ул. Северная, 13'),
+('614611','г. Лесной','ул. Молодежная, 50'),
+('454311','г. Лесной','ул. Новая, 19'),
+('660007','г. Лесной','ул. Октябрьская, 19'),
+('603036','г. Лесной','ул. Садовая, 4'),
+('394060','г. Лесной','ул. Фрунзе, 43'),
+('410661','г. Лесной','ул. Школьная, 50'),
+('625590','г. Лесной','ул. Коммунистическая, 20'),
+('625683','г. Лесной','ул. 8 Марта'),
+('450983','г. Лесной','ул. Комсомольская, 26'),
+('394782','г. Лесной','ул. Чехова, 3'),
+('603002','г. Лесной','ул. Дзержинского, 28'),
+('450558','г. Лесной','ул. Набережная, 30'),
+('344288','г. Лесной','ул. Чехова, 1'),
+('614164','г. Лесной','ул. Степная, 30'),
+('394242','г. Лесной','ул. Коммунистическая, 43'),
+('660540','г. Лесной','ул. Солнечная, 25'),
+('125837','г. Лесной','ул. Шоссейная, 40'),
+('125703','г. Лесной','ул. Партизанская, 49'),
+('625283','г. Лесной','ул. Победы, 46'),
+('614753','г. Лесной','ул. Полевая, 35'),
+('426030','г. Лесной','ул. Маяковского, 44'),
+('450375','г. Лесной','ул. Клубная, 44'),
+('625560','г. Лесной','ул. Некрасова, 12'),
+('630201','г. Лесной','ул. Комсомольская, 17'),
+('190949','г. Лесной','ул. Мичурина, 26');
